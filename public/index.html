@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research & Insights | Premanjan Pradhan</title>
+    <meta name="description" content="A collection of research articles and insights.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <div id="cursor-follower"></div>
+
+    <canvas id="background-canvas"></canvas>
+
+    <header class="site-header">
+        <nav>
+            <div class="logo">P. Pradhan</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#articles">Articles</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><button id="theme-toggle" aria-label="Toggle Dark Mode">☀️</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h1 class="fade-in-up">2025: A Quietly Hopeful Year</h1>
+                <p class="subtitle fade-in-up delay-1">Complex breakthroughs. Clearly explained. Focused on the upside.
+                </p>
+                <a href="#articles" class="cta-button fade-in-up delay-2">Explore the Future</a>
+            </div>
+        </section>
+
+        <section id="collaboration" class="collaboration-section fade-in-up delay-2">
+            <div class="container">
+                <div class="collab-content">
+                    <span class="collab-tag">Special Feature</span>
+                    <h2>Premanjan &times; Cleo Abram</h2>
+                    <p class="collab-text">
+                        We've teamed up to bridge the gap between complex scientific papers and public understanding.
+                        By combining <strong>Premanjan's</strong> deep research analysis with <strong>Cleo's</strong>
+                        "Huge If True" narrative style, we are mapping the quiet revolution of 2025—proving that
+                        optimism is not just a feeling, but a data-backed reality.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="articles" class="articles-section">
+            <div class="container">
+                <h2 class="section-title">Latest Research</h2>
+                <div class="articles-grid" id="articles-grid">
+                    <!-- Articles will be injected here by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Premanjan Pradhan. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
