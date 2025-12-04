@@ -3,7 +3,31 @@ document.addEventListener('DOMContentLoaded', () => {
     initCanvas();
     loadArticles();
     handleScroll();
+    initCursorFollower();
 });
+
+// --- Cursor Follower ---
+function initCursorFollower() {
+    const cursor = document.getElementById('cursor-follower');
+
+    document.addEventListener('mousemove', (e) => {
+        cursor.style.left = `${e.clientX}px`;
+        cursor.style.top = `${e.clientY}px`;
+    });
+
+    // Add hover effect for links and buttons
+    const interactiveElements = document.querySelectorAll('a, button, .article-card');
+    interactiveElements.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+            cursor.style.background = 'rgba(255, 235, 59, 0.2)';
+        });
+        el.addEventListener('mouseleave', () => {
+            cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+            cursor.style.background = 'rgba(255, 235, 59, 0.5)';
+        });
+    });
+}
 
 // --- Theme Management ---
 function initTheme() {
@@ -216,6 +240,9 @@ function initCanvas() {
     }
 
     function connectParticles() {
+        const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+        const baseColor = isDark ? '255, 255, 255' : '0, 0, 0'; // White for dark mode, Black for light mode
+
         for (let i = 0; i < particles.length; i++) {
             for (let j = i + 1; j < particles.length; j++) {
                 const dx = particles[i].x - particles[j].x;
@@ -223,7 +250,7 @@ function initCanvas() {
                 const distance = Math.sqrt(dx * dx + dy * dy);
 
                 if (distance < 80) {
-                    ctx.strokeStyle = `rgba(255, 255, 255, ${0.1 * (1 - distance / 80)})`;
+                    ctx.strokeStyle = `rgba(${baseColor}, ${0.1 * (1 - distance / 80)})`;
                     ctx.lineWidth = 0.5;
                     ctx.beginPath();
                     ctx.moveTo(particles[i].x, particles[i].y);
