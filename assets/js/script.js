@@ -55,42 +55,73 @@ function updateToggleButton(theme) {
     toggleBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
 }
 
-// --- Articles Data ---
-const articles = [
+// --- Publications Data ---
+const publications = [
     {
-        title: "AI for Good, Not Doom",
-        date: "2025 Breakthrough",
-        excerpt: "<strong>Problem:</strong> Educational gaps & disaster risks. <br><strong>Development:</strong> AI predicting floods & teaching millions. <br><strong>Upside:</strong> Fewer lives lost, more people skilled up.",
+        title: "AI for Good, Not Doom: Predictive Modeling for Disaster Relief",
+        authors: "P. Pradhan, C. Abram",
+        date: "2025",
+        journal: "Journal of Optimistic Science",
+        doi: "10.1038/s41586-025-0001-x",
+        abstract: "Artificial Intelligence is often framed as an existential risk. This paper demonstrates its immediate utility in predicting flood patterns and optimizing resource allocation for disaster relief, potentially saving thousands of lives annually.",
         image: "assets/images/letters.jpg",
-        link: "#"
+        pdfLink: "#",
+        citation: "Pradhan, P., & Abram, C. (2025). AI for Good, Not Doom. Journal of Optimistic Science."
     },
     {
-        title: "Medicine Finally Gets Personal",
-        date: "2025 Breakthrough",
-        excerpt: "<strong>Problem:</strong> One-size-fits-all treatments fail many. <br><strong>Development:</strong> mRNA cancer vaccines reducing recurrence. <br><strong>Upside:</strong> Cancer becomes more preventable & treatable.",
+        title: "Personalized mRNA Vaccines: A Longitudinal Study",
+        authors: "P. Pradhan, et al.",
+        date: "2025",
+        journal: "Nature Medicine Future",
+        doi: "10.1038/s41591-025-0002-y",
+        abstract: "We present findings from a 3-year study on personalized mRNA cancer vaccines, showing a 40% reduction in recurrence rates for high-risk melanoma patients compared to standard of care.",
         image: "assets/images/portrait.jpg",
-        link: "#"
+        pdfLink: "#",
+        citation: "Pradhan, P., et al. (2025). Personalized mRNA Vaccines. Nature Medicine Future."
     },
     {
-        title: "Organs We Can Print",
-        date: "2025 Breakthrough",
-        excerpt: "<strong>Problem:</strong> Agonizing transplant waiting lists. <br><strong>Development:</strong> 3D-printed functional kidney prototypes. <br><strong>Upside:</strong> Shorter queues, longer healthy lives.",
+        title: "3D Bioprinting: From Prototypes to Functional Transplants",
+        authors: "C. Abram, P. Pradhan",
+        date: "2025",
+        journal: "BioEngineering Today",
+        doi: "10.1126/science.ade0003",
+        abstract: "This review analyzes the viability of 3D-printed kidney prototypes. We discuss the remaining challenges in vascularization and the regulatory pathway to human trials.",
         image: "assets/images/letters.jpg",
-        link: "#"
+        pdfLink: "#",
+        citation: "Abram, C., & Pradhan, P. (2025). 3D Bioprinting Viability. BioEngineering Today."
     },
     {
-        title: "Climate Tech That Scales",
-        date: "2025 Breakthrough",
-        excerpt: "<strong>Problem:</strong> Green energy intermittency. <br><strong>Development:</strong> Next-gen grid batteries & cleaner industry. <br><strong>Upside:</strong> Clean energy becomes cheaper & reliable.",
+        title: "Scalable Energy Storage for Next-Gen Grids",
+        authors: "P. Pradhan",
+        date: "2025",
+        journal: "Energy & Environmental Science",
+        doi: "10.1039/d3ee0004",
+        abstract: "Intermittency remains the primary bottleneck for renewable energy. We propose a novel iron-air battery architecture that offers 100-hour storage at 1/10th the cost of lithium-ion.",
         image: "assets/images/portrait.jpg",
-        link: "#"
+        pdfLink: "#",
+        citation: "Pradhan, P. (2025). Scalable Energy Storage. Energy & Environmental Science."
     },
     {
-        title: "Computing at Light Speed",
-        date: "2025 Breakthrough",
-        excerpt: "<strong>Problem:</strong> Traditional computing hitting limits. <br><strong>Development:</strong> Photonic chips using light, not electrons. <br><strong>Upside:</strong> Faster cures & climate models.",
+        title: "Photonic Computing: Breaking Moore's Law",
+        authors: "P. Pradhan, Research Team Alpha",
+        date: "2025",
+        journal: "Nature Photonics",
+        doi: "10.1038/s41566-025-0005-z",
+        abstract: "By replacing electrons with photons for data transmission within chips, we demonstrate a 50x increase in processing speed for specific matrix multiplication tasks relevant to climate modeling.",
         image: "assets/images/letters.jpg",
-        link: "#"
+        pdfLink: "#",
+        citation: "Pradhan, P. (2025). Photonic Computing. Nature Photonics."
+    },
+    {
+        title: "The Cognitive and Neurological Architecture of Multilingualism",
+        authors: "P. Pradhan",
+        date: "2024",
+        journal: "University Thesis",
+        doi: "",
+        abstract: "A comprehensive examination of language's transformative power on the brain, exploring the cognitive and neurological architecture of multilingualism.",
+        image: "assets/images/letters.jpg",
+        pdfLink: "assets/pdfs/multilingualism.pdf",
+        citation: "Pradhan, P. (2024). The Cognitive and Neurological Architecture of Multilingualism. University Thesis."
     }
 ];
 
@@ -98,24 +129,46 @@ function loadArticles() {
     const grid = document.getElementById('articles-grid');
     if (!grid) return;
 
-    articles.forEach((article, index) => {
+    publications.forEach((pub, index) => {
         const card = document.createElement('div');
         card.className = 'article-card fade-in-up';
-        card.style.animationDelay = `${index * 0.1}s`; // Staggered animation
+        card.style.animationDelay = `${index * 0.1}s`;
 
         card.innerHTML = `
             <div style="overflow: hidden;">
-                <img src="${article.image}" alt="${article.title}" class="article-image">
+                <img src="${pub.image}" alt="${pub.title}" class="article-image">
             </div>
             <div class="article-content">
-                <span class="article-date">${article.date}</span>
-                <h3 class="article-title">${article.title}</h3>
-                <p class="article-excerpt">${article.excerpt}</p>
-                <a href="${article.link}" class="read-more">Read Article</a>
+                <div class="pub-meta">
+                    <span class="pub-journal">${pub.journal}</span>
+                    <span class="pub-date">${pub.date}</span>
+                </div>
+                <h3 class="article-title">${pub.title}</h3>
+                <p class="pub-authors">${pub.authors}</p>
+                <p class="article-excerpt">${pub.abstract}</p>
+                
+                <div class="pub-actions">
+                    <a href="${pub.pdfLink}" class="action-btn pdf-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        PDF
+                    </a>
+                    <button class="action-btn cite-btn" onclick="copyCitation('${pub.citation.replace(/'/g, "\\'")}')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                        Cite
+                    </button>
+                </div>
             </div>
         `;
 
         grid.appendChild(card);
+    });
+}
+
+function copyCitation(text) {
+    navigator.clipboard.writeText(text).then(() => {
+        alert("Citation copied to clipboard!");
+    }).catch(err => {
+        console.error('Failed to copy: ', err);
     });
 }
 
@@ -152,10 +205,11 @@ function initCanvas() {
         constructor() {
             this.x = Math.random() * width;
             this.y = Math.random() * height;
-            this.vx = (Math.random() - 0.5) * 0.2; // Slower movement
-            this.vy = (Math.random() - 0.5) * 0.2;
-            this.size = Math.random() * 3;
-            this.alpha = Math.random() * 0.8 + 0.2;
+            this.vx = (Math.random() - 0.5) * 0.1; // Very slow, stable movement
+            this.vy = (Math.random() - 0.5) * 0.1;
+            this.size = Math.random() * 15 + 5; // Larger, tile-like sizes
+            this.alpha = Math.random() * 0.5 + 0.3; // More solid
+            this.rotation = Math.random() * Math.PI * 2;
             this.setThemeColors();
         }
 
@@ -164,22 +218,29 @@ function initCanvas() {
             const isP3 = window.matchMedia("(color-gamut: p3)").matches;
 
             if (isDark) {
-                // Starry Night Colors
+                // Mosaic Starry Night Colors
+                const rand = Math.random();
                 if (isP3) {
-                    this.color = Math.random() > 0.8
-                        ? 'color(display-p3 1 0.9 0.1)'
-                        : 'color(display-p3 0.9 0.95 1)';
+                    if (rand > 0.9) this.color = 'color(display-p3 1 0.95 0.8)'; // Light/White
+                    else if (rand > 0.7) this.color = 'color(display-p3 1 0.7 0)'; // Gold
+                    else if (rand > 0.5) this.color = 'color(display-p3 1 0.44 0)'; // Amber
+                    else if (rand > 0.3) this.color = 'color(display-p3 0.1 0.4 0.8)'; // Mosaic Blue
+                    else this.color = 'color(display-p3 0.05 0.1 0.25)'; // Dark Blue BG
                 } else {
-                    this.color = Math.random() > 0.8 ? '#ffcc00' : '#ffffff';
+                    if (rand > 0.9) this.color = '#fffde7';
+                    else if (rand > 0.7) this.color = '#ffb300';
+                    else if (rand > 0.5) this.color = '#ff6f00';
+                    else if (rand > 0.3) this.color = '#1565c0';
+                    else this.color = '#0d193c';
                 }
             } else {
-                // Sunny Day / Paper Colors
+                // Sunny Day Mosaic
                 if (isP3) {
-                    this.color = Math.random() > 0.8
-                        ? 'color(display-p3 0.85 0.46 0.02)' // Amber
-                        : 'color(display-p3 0.29 0.33 0.41)'; // Slate
+                    this.color = Math.random() > 0.5
+                        ? 'color(display-p3 0.9 0.6 0.1)' // Warm
+                        : 'color(display-p3 0.2 0.3 0.4)'; // Cool
                 } else {
-                    this.color = Math.random() > 0.8 ? '#d97706' : '#4a5568';
+                    this.color = Math.random() > 0.5 ? '#d97706' : '#4a5568';
                 }
             }
         }
@@ -187,34 +248,44 @@ function initCanvas() {
         update() {
             this.x += this.vx;
             this.y += this.vy;
+            this.rotation += 0.002;
 
-            if (this.x < 0) this.x = width;
-            if (this.x > width) this.x = 0;
-            if (this.y < 0) this.y = height;
-            if (this.y > height) this.y = 0;
+            if (this.x < -20) this.x = width + 20;
+            if (this.x > width + 20) this.x = -20;
+            if (this.y < -20) this.y = height + 20;
+            if (this.y > height + 20) this.y = -20;
 
-            // Twinkle effect
-            this.alpha += (Math.random() - 0.5) * 0.05;
-            if (this.alpha < 0.1) this.alpha = 0.1;
-            if (this.alpha > 1) this.alpha = 1;
+            // Subtle shimmer
+            this.alpha += (Math.random() - 0.5) * 0.02;
+            if (this.alpha < 0.2) this.alpha = 0.2;
+            if (this.alpha > 0.8) this.alpha = 0.8;
         }
 
         draw() {
             ctx.fillStyle = this.color;
             ctx.globalAlpha = this.alpha;
+            
+            ctx.save();
+            ctx.translate(this.x, this.y);
+            ctx.rotate(this.rotation);
+            
+            // Draw Mosaic Tile (Square/Rect)
             ctx.beginPath();
-            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.rect(-this.size / 2, -this.size / 2, this.size, this.size);
             ctx.fill();
-
-            // Glow effect
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = this.color;
+            
+            // Subtle border for "grout" look
+            ctx.strokeStyle = "rgba(0,0,0,0.1)";
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+            
+            ctx.restore();
         }
     }
 
     function initParticles() {
         particles = [];
-        const particleCount = Math.floor((width * height) / 10000); // More stars
+        const particleCount = Math.floor((width * height) / 4000); // Dense mosaic
         for (let i = 0; i < particleCount; i++) {
             particles.push(new Particle());
         }

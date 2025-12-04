@@ -1,15 +1,16 @@
 :root {
     /* Fallback sRGB variables */
-    --bg-color: #040d21;
-    /* Darker Deep Blue */
+    --bg-color: #0a1020;
+    /* Deep Mosaic Blue */
     --text-color: #e0f7fa;
-    /* Cyan-tinted White */
-    --accent-color: #ffeb3b;
-    /* Vibrant Yellow */
-    --accent-glow: #fdd835;
+    --accent-color: #ffb300;
+    /* Amber/Gold */
+    --accent-glow: #ff6f00;
+    /* Deep Orange */
     --secondary-text: #90caf9;
-    --card-bg: rgba(13, 25, 60, 0.7);
-    --card-hover: rgba(28, 50, 100, 0.85);
+    --card-bg: rgba(13, 25, 60, 0.75);
+    --card-hover: rgba(21, 101, 192, 0.3);
+    /* Mosaic Blue Tint */
     --font-heading: 'Cormorant Garamond', serif;
     --font-body: 'Inter', sans-serif;
 }
@@ -17,18 +18,16 @@
 /* P3 Color Gamut Support */
 @media (color-gamut: p3) {
     :root {
-        --bg-color: color(display-p3 0.02 0.05 0.13);
-        /* Deep, rich cosmic blue */
+        --bg-color: color(display-p3 0.04 0.06 0.13);
+        /* Deepest Blue */
         --text-color: color(display-p3 0.9 0.97 1);
-        /* Crisp, bright white-blue */
-        --accent-color: color(display-p3 1 0.92 0.23);
-        /* Ultra-vibrant Starry Night yellow */
-        --accent-glow: color(display-p3 1 0.85 0.2);
-        /* Intense golden glow */
+        --accent-color: color(display-p3 1 0.7 0);
+        /* Vibrant Gold */
+        --accent-glow: color(display-p3 1 0.44 0);
+        /* Rich Amber */
         --secondary-text: color(display-p3 0.6 0.8 1);
-        /* Vibrant periwinkle */
-        --card-bg: color(display-p3 0.05 0.1 0.25 / 0.7);
-        --card-hover: color(display-p3 0.1 0.2 0.4 / 0.85);
+        --card-bg: color(display-p3 0.05 0.1 0.25 / 0.75);
+        --card-hover: color(display-p3 0.1 0.4 0.8 / 0.3);
     }
 }
 
@@ -330,47 +329,73 @@ body {
     flex-direction: column;
 }
 
-.article-date {
-    font-size: 0.8rem;
-    color: var(--accent-color);
-    margin-bottom: 1rem;
-    display: block;
+.pub-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+.pub-authors {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    font-style: italic;
+    margin-bottom: 1rem;
+    opacity: 0.9;
 }
 
 .article-title {
     font-family: var(--font-heading);
-    font-size: 1.8rem;
-    margin-bottom: 1rem;
-    line-height: 1.3;
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
 }
 
 .article-excerpt {
     color: var(--secondary-text);
-    font-size: 0.95rem;
-    margin-bottom: 2rem;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
     flex-grow: 1;
+    line-height: 1.5;
 }
 
-.read-more {
-    font-size: 0.8rem;
-    color: var(--text-color);
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+.pub-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: auto;
+}
+
+.action-btn {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
 }
 
-.read-more::after {
-    content: '→';
-    transition: transform 0.3s ease;
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--accent-color);
+    color: var(--accent-color);
 }
 
-.article-card:hover .read-more::after {
-    transform: translateX(5px);
+.pdf-btn svg,
+.cite-btn svg {
+    width: 16px;
+    height: 16px;
 }
 
 /* Footer */
@@ -380,6 +405,37 @@ footer {
     color: var(--secondary-text);
     font-size: 0.9rem;
     border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.social-links a {
+    color: var(--secondary-text);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border-radius: 50%;
+    border: 1px solid transparent;
+}
+
+.social-links a:hover {
+    color: var(--accent-color);
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.social-links svg {
+    width: 24px;
+    height: 24px;
 }
 
 /* Animations */
