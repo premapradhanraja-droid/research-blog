@@ -474,4 +474,31 @@ footer {
         display: none;
         /* Mobile menu to be implemented if needed */
     }
+}/* About Section */
+.about-section {
+    padding: 6rem 2rem;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.about-grid {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-text {
+    font-size: 1.1rem;
+    color: var(--secondary-text);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.about-text strong {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.about-text em {
+    color: var(--accent-color);
+    font-style: normal;
+    font-weight: 600;
 }
