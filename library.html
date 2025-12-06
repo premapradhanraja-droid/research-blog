@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library | Premanjan Pradhan</title>
+    <meta name="description" content="A digital library of research documents and textbooks.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .library-section {
+            padding: 8rem 0 4rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .category-group {
+            margin-bottom: 4rem;
+        }
+
+        .category-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .library-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .doc-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .doc-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent-color);
+        }
+
+        .doc-icon {
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .doc-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .doc-meta {
+            font-size: 0.85rem;
+            color: var(--muted-text);
+            margin-bottom: 1rem;
+        }
+
+        .doc-actions {
+            margin-top: auto;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .view-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .view-btn:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="cursor-follower"></div>
+
+    <canvas id="background-canvas"></canvas>
+
+    <header class="site-header">
+        <nav>
+            <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">P. Pradhan</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="library.html" class="active">Library</a></li>
+                <li><a href="index.html#publications">Publications</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><button id="theme-toggle" aria-label="Toggle Dark Mode">☀️</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="library-section">
+            <div class="container">
+                <h1 class="section-title fade-in-up">Digital Library</h1>
+                <p class="subtitle fade-in-up delay-1" style="text-align: center; margin-bottom: 4rem;">
+                    Access to curated educational resources and research documents.
+                </p>
+
+                <div id="library-content" class="fade-in-up delay-2">
+                    <!-- Javascript will populate this -->
+                    <div style="text-align: center; padding: 2rem;">Loading library...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Premanjan Pradhan. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/library.js"></script>
+</body>
+
+</html>

@@ -4,7 +4,37 @@ document.addEventListener('DOMContentLoaded', () => {
     loadArticles();
     handleScroll();
     initCursorFollower();
+    initAuth();
 });
+
+// --- Authentication ---
+function initAuth() {
+    const loginBtn = document.getElementById('login-btn');
+
+    // Check if user is already logged in
+    const currentUser = netlifyIdentity.currentUser();
+    if (currentUser) {
+        if (loginBtn) loginBtn.textContent = 'Dashboard';
+    }
+
+    if (loginBtn) {
+        loginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            // If already logged in, go straight there, otherwise open widget
+            if (netlifyIdentity.currentUser()) {
+                window.location.href = 'https://truthexplorer.com/#';
+            } else {
+                netlifyIdentity.open();
+            }
+        });
+    }
+
+    // Handle Login Success
+    netlifyIdentity.on('login', user => {
+        netlifyIdentity.close();
+        window.location.href = 'https://truthexplorer.com/#';
+    });
+}
 
 // --- Cursor Follower ---
 function initCursorFollower() {
@@ -264,21 +294,21 @@ function initCanvas() {
         draw() {
             ctx.fillStyle = this.color;
             ctx.globalAlpha = this.alpha;
-            
+
             ctx.save();
             ctx.translate(this.x, this.y);
             ctx.rotate(this.rotation);
-            
+
             // Draw Mosaic Tile (Square/Rect)
             ctx.beginPath();
             ctx.rect(-this.size / 2, -this.size / 2, this.size, this.size);
             ctx.fill();
-            
+
             // Subtle border for "grout" look
             ctx.strokeStyle = "rgba(0,0,0,0.1)";
             ctx.lineWidth = 0.5;
             ctx.stroke();
-            
+
             ctx.restore();
         }
     }
